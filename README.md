@@ -27,6 +27,21 @@ cargo run -- mine <WALLET_ADDRESS>
 cargo run -- balance <WALLET_ADDRESS>
 ```
 
+## Local multi-node sync
+
+Terminal 1:
+
+```bash
+cargo run -- --data-dir /tmp/nova-node-a serve 3030
+```
+
+Terminal 2:
+
+```bash
+cargo run -- --data-dir /tmp/nova-node-b sync http://127.0.0.1:3030
+cargo run -- --data-dir /tmp/nova-node-b status
+```
+
 ## Launch documentation
 
 - [30-day launch plan](LAUNCH_PLAN.md)

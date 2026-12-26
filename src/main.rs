@@ -1,3 +1,4 @@
+use axum::{extract::State, routing::get, Json, Router};
 use clap::{Parser, Subcommand};
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 use rand::rngs::OsRng;
@@ -6,6 +7,8 @@ use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::fs;
 use std::path::PathBuf;
+use std::sync::Arc;
+use tokio::sync::RwLock;
 
 const TOTAL_SUPPLY: u128 = 21_000_000_000_000_000;
 const BLOCK_REWARD: u128 = 5_000_000;
@@ -40,6 +43,13 @@ enum Commands {
         validator: String,
     },
     Status,
+    Serve {
+        #[arg(default_value_t = 3030)]
+        port: u16,
+    },
+    Sync {
+        url: String,
+    },
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -69,7 +79,7 @@ struct Block {
     hash: String,
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 struct Chain {
     balances: HashMap<String, u128>,
     stakes: HashMap<String, u128>,
@@ -249,7 +259,22 @@ fn verify_transaction(tx: &Transaction) -> Result<(), String> {
         .map_err(|_| "invalid signature".into())
 }
 
-fn main() {
+async fn chain_handler(State(state): State<Arc<RwLock<Chain>>>) -> Json<Chain> {
+    let chain = (*state.read().await).clone();
+    Json(chain)
+}
+
+async fn status_handler(State(state): State<Arc<RwLock<Chain>>>) -> Json<serde_json::Value> {
+    let chain = state.read().await;
+    Json(serde_json::json!({
+        "height": chain.blocks.len().saturating_sub(1),
+        "tip": chain.tip_hash(),
+        "validators": chain.stakes.len()
+    }))
+}
+
+#[tokio::main]
+async fn main() {
     let cli = Cli::parse();
     match cli.command {
         Commands::Init => {
@@ -369,6 +394,39 @@ fn main() {
                 chain.stakes.len(),
                 chain.tip_hash()
             );
+        }
+        Commands::Serve { port } => {
+            let chain = Arc::new(RwLock::new(load_chain(&cli.data_dir)));
+            let app = Router::new()
+                .route("/chain", get(chain_handler))
+                .route("/status", get(status_handler))
+                .with_state(chain);
+            let listener = tokio::net::TcpListener::bind(("127.0.0.1", port))
+                .await
+                .unwrap();
+            println!("Nova node listening on http://127.0.0.1:{port}");
+            axum::serve(listener, app).await.unwrap();
+        }
+        Commands::Sync { url } => {
+            let endpoint = format!("{}/chain", url.trim_end_matches('/'));
+            let candidate: Chain = reqwest::get(endpoint)
+                .await
+                .unwrap()
+                .error_for_status()
+                .unwrap()
+                .json()
+                .await
+                .unwrap();
+            candidate.validate().unwrap();
+            let mut local = load_chain(&cli.data_dir);
+            if candidate.blocks.len() > local.blocks.len() {
+                candidate.validate().unwrap();
+                local = candidate;
+                save_chain(&cli.data_dir, &local);
+                println!("synced height {}", local.blocks.len() - 1);
+            } else {
+                println!("local chain is equal or ahead");
+            }
         }
     }
 }
