@@ -1,5 +1,8 @@
 # Nova Wyoming LLC Formation Package
 
+> **Superseded:** The current preparation path is a Saudi sole proprietorship.
+> This Wyoming checklist is historical and no Wyoming entity has been filed.
+
 ## Proposed entity
 
 - Entity name: Nova

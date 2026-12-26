@@ -12,7 +12,7 @@
 - Repository: https://github.com/rf65vg484v-dotcom/nova-chain
 - Public release: https://github.com/rf65vg484v-dotcom/nova-chain/releases/tag/v0.1.2
 - Website: `[authorized production domain]`
-- Operating entity: Not formed. A Saudi LLC is being considered; no commercial registration has been issued.
+- Operating entity: Not formed. A Saudi sole proprietorship is being considered; no commercial registration has been issued.
 - Technical whitepaper: `[approved public URL]`
 - Source license: `[license]`
 - Contact: `[authorized project email]`
@@ -100,7 +100,7 @@ authorized, verifiable evidence before submission.
 
 ## Current submission blockers
 
-- The Saudi LLC has not been formed and has no commercial registration.
+- The Saudi sole proprietorship has not been registered and has no commercial registration.
 - NOVA has no production mainnet or deployed token contract.
 - Supply, distribution, treasury, custody, governance, and validator disclosures are not established.
 - No independent security or legal review has been completed.
