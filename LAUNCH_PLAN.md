@@ -56,6 +56,23 @@ technical maturity and organizational approvals. Before applying:
 - provide a responsible disclosure channel and incident policy;
 - do not purchase volume, fake listings, or engagement.
 
+## Binance/BSC readiness gate
+
+An exchange listing is separate from deploying a BEP-20/BSC contract.
+
+1. Confirm that the project uses a BSC-compatible BEP-20 asset, or obtain a review
+   showing why an independent Nova L1 should be listed instead.
+2. Engage an independent token-contract auditor and publish the exact source,
+   chain ID, contract address, compiler, and bytecode.
+3. Complete a legal review of token status, issuer entity, sanctions controls,
+   marketing claims, securities risk, and jurisdiction restrictions.
+4. Build verifiable supply, custody, treasury, vesting, and burn accounting.
+5. Complete testnet deployment and public validator/integration testing.
+6. Submit only through the user's authorized Binance listing channels and provide
+   the operational, security, and compliance evidence requested there.
+7. Do not represent a listing application or listing process as approved before
+   Binance gives written confirmation.
+
 ## Required launch identities
 
 The owner must provide only through approved account-creation workflows:
