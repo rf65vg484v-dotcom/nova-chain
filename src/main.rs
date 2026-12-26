@@ -119,10 +119,12 @@ impl Chain {
 
         match tx.kind {
             TxKind::Transfer => {
-                let sender = self.balances.get_mut(&tx.sender).unwrap();
-                *sender -= tx.amount;
-                *self.balances.entry(tx.recipient.clone()).or_insert(0) =
-                    self.balances[&tx.recipient].saturating_add(tx.amount);
+                if tx.sender != tx.recipient {
+                    let sender = self.balances.get_mut(&tx.sender).unwrap();
+                    *sender -= tx.amount;
+                    let recipient = self.balances.entry(tx.recipient.clone()).or_insert(0);
+                    *recipient = recipient.checked_add(tx.amount).ok_or("balance overflow")?;
+                }
             }
             TxKind::Stake => {
                 let sender = self.balances.get_mut(&tx.sender).unwrap();
@@ -368,5 +370,94 @@ fn main() {
                 chain.tip_hash()
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn genesis_is_valid() {
+        let chain = Chain::new();
+        assert_eq!(chain.blocks.len(), 1);
+        assert_eq!(chain.blocks[0].index, 0);
+        assert!(chain.validate().is_ok());
+    }
+
+    #[test]
+    fn transfer_updates_balances_and_nonce() {
+        let mut chain = Chain::new();
+        chain.balances.insert("alice".into(), 1_000);
+
+        let tx = Transaction {
+            sender: "alice".into(),
+            recipient: "bob".into(),
+            amount: 250,
+            nonce: 0,
+            kind: TxKind::Transfer,
+            signature: "test".into(),
+        };
+
+        assert!(chain.apply_transaction(&tx).is_ok());
+        assert_eq!(chain.balances["alice"], 750);
+        assert_eq!(chain.balances["bob"], 250);
+        assert_eq!(chain.nonces["alice"], 1);
+    }
+
+    #[test]
+    fn transfer_rejects_insufficient_balance_and_wrong_nonce() {
+        let mut chain = Chain::new();
+        chain.balances.insert("alice".into(), 100);
+
+        let tx = Transaction {
+            sender: "alice".into(),
+            recipient: "bob".into(),
+            amount: 101,
+            nonce: 0,
+            kind: TxKind::Transfer,
+            signature: "test".into(),
+        };
+        assert_eq!(
+            chain.apply_transaction(&tx),
+            Err("insufficient balance".into())
+        );
+
+        let mut tx = tx;
+        tx.amount = 10;
+        tx.nonce = 7;
+        assert_eq!(chain.apply_transaction(&tx), Err("invalid nonce".into()));
+    }
+
+    #[test]
+    fn staking_moves_balance_and_registers_validator() {
+        let mut chain = Chain::new();
+        chain.balances.insert("validator".into(), 1_000_000_000);
+        let tx = Transaction {
+            sender: "validator".into(),
+            recipient: String::new(),
+            amount: 100_000_000,
+            nonce: 0,
+            kind: TxKind::Stake,
+            signature: "test".into(),
+        };
+
+        assert!(chain.apply_transaction(&tx).is_ok());
+        assert_eq!(chain.balances["validator"], 900_000_000);
+        assert_eq!(chain.stakes["validator"], 100_000_000);
+    }
+
+    #[test]
+    fn block_link_must_be_contiguous() {
+        let mut chain = Chain::new();
+        chain.blocks.push(Block {
+            index: 2,
+            previous_hash: chain.tip_hash().to_string(),
+            timestamp: 1,
+            validator: "validator".into(),
+            transactions: Vec::new(),
+            hash: "next".into(),
+        });
+        assert_eq!(chain.validate(), Err("invalid block height".into()));
     }
 }
