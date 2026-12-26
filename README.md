@@ -26,3 +26,10 @@ cargo run -- stake <WALLET_ADDRESS> 100000000
 cargo run -- mine <WALLET_ADDRESS>
 cargo run -- balance <WALLET_ADDRESS>
 ```
+
+## Launch documentation
+
+- [30-day launch plan](LAUNCH_PLAN.md)
+- [Execution status](EXECUTION_STATUS.md)
+- [Binance listing application template](LISTING_APPLICATION_TEMPLATE.md)
+- [Wyoming LLC formation checklist](WYOMING_LLC_FORMATION.md)
