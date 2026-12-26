@@ -1,6 +1,6 @@
 # Nova Binance Listing Application Template
 
-> **Status:** Draft — not submitted. Binance listing decisions are made solely by
+> **Status:** Incomplete draft — not submitted and not ready for submission. Binance listing decisions are made solely by
 > Binance under its then-current policies. A submitted application does not guarantee
 > listing, trading, custody support, or approval.
 
@@ -10,9 +10,9 @@
 - Proposed asset: NOVA
 - Project type: Experimental Proof-of-Stake blockchain MVP
 - Repository: https://github.com/rf65vg484v-dotcom/nova-chain
-- Public release: https://github.com/rf65vg484v-dotcom/nova-chain/releases/tag/v0.1.0
+- Public release: https://github.com/rf65vg484v-dotcom/nova-chain/releases/tag/v0.1.2
 - Website: `[authorized production domain]`
-- Operating entity: `[legal entity name and jurisdiction]`
+- Operating entity: Not formed. A Saudi LLC is being considered; no commercial registration has been issued.
 - Technical whitepaper: `[approved public URL]`
 - Source license: `[license]`
 - Contact: `[authorized project email]`
@@ -21,30 +21,30 @@
 ## 2. Token and network details
 
 - Issuer: `[legal issuer]`
-- Network: `[BSC / other authorized network]`
-- Contract address: `[0x... or N/A for independent L1]`
-- Contract standard: `[BEP-20 / protocol-native]`
-- Chain ID: `[56 or approved testnet ID]`
+- Network: No public mainnet; local single-node prototype with experimental HTTP chain sync.
+- Contract address: Not deployed.
+- Contract standard: Not applicable; no BEP-20 token has been deployed.
+- Chain ID: Not assigned.
 - Token decimals: `[value]`
-- Genesis or fixed supply: `[audited amount]`
+- Genesis or fixed supply: Not established. Prototype constants are not an audited supply policy.
 - Circulating supply: `[method and live source]`
-- Maximum supply: `[audited amount]`
+- Maximum supply: Not established.
 - Initial distribution: `[table with addresses, allocations, lockups, and vesting]`
 - Treasury: `[address and custody arrangement]`
 - Mint and burn authority: `[exact permissions and governance]`
 - Upgrade and admin authority: `[multisig, signers, timelock]`
-- Audit reports: `[independent auditor, date, scope, findings]`
+- Audit reports: None. Independent protocol, cryptography, and contract audits are still required.
 
 ## 3. Technology
 
 - Consensus: Proof of Stake
 - Node implementation: Rust
 - Public testnet: `[network ID and block explorers]`
-- Mainnet status: `[not launched / launched and verified]`
+- Mainnet status: Not launched.
 - Block time and finality: `[documented values]`
 - Staking economics: `[parameters and reward source]`
 - Slashing: `[conditions and penalty implementation]`
-- Validator set: `[geographic and organizational distribution]`
+- Validator set: Local prototype only; no public validator set.
 - API and RPC documentation: `[URLs]`
 - Reproducible builds: `[process and hashes]`
 - Dependency and vulnerability policy: `[URL]`
@@ -97,3 +97,14 @@
 
 The applicant confirms that every field marked in brackets is completed from
 authorized, verifiable evidence before submission.
+
+## Current submission blockers
+
+- The Saudi LLC has not been formed and has no commercial registration.
+- NOVA has no production mainnet or deployed token contract.
+- Supply, distribution, treasury, custody, governance, and validator disclosures are not established.
+- No independent security or legal review has been completed.
+- No authorized institutional submission account or completed compliance package is available here.
+
+Do not submit this draft as a completed application. Update it only with evidence-backed
+information after the relevant project, legal, security, and compliance work is complete.
