@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08111f" />
+    <meta name="description" content="Nova - شبكة إثبات الحصة التجريبية" />
+    <title>Nova | شبكة إثبات الحصة</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="brand" href="#" aria-label="Nova الرئيسية">
+        <span class="brand-mark">N</span>
+        <span>NOVA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#network">الشبكة</a>
+        <a href="#launch">خارطة الإطلاق</a>
+        <a href="#security">الأمان</a>
+      </div>
+      <button id="install-button" hidden>تثبيت Nova</button>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="status"><i></i> شبكة تجريبية مغلقة</span>
+          <h1>بنية Nova الجديدة<br />لشبكة <em>إثبات الحصة</em></h1>
+          <p class="subtitle">
+            بيئة MVP مفتوحة للاختبار، مبنية بلغة Rust، تهدف إلى تقديم تجربة
+            محفظة وتثبيت وإنتاج كتل قابلة للتوسع.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#launch">عرض خارطة الإطلاق</a>
+            <a class="secondary" href="../README.md">دليل تشغيل العقدة</a>
+          </div>
+        </div>
+        <div class="orb" aria-hidden="true">
+          <div class="ring ring-one"></div>
+          <div class="ring ring-two"></div>
+          <div class="core">NOVA</div>
+        </div>
+      </section>
+
+      <section id="network" class="metrics">
+        <article><span>الإجماع</span><strong>Proof of Stake</strong></article>
+        <article><span>العملة الأساسية</span><strong>NOVA</strong></article>
+        <article><span>الحد الأدنى للتثبيت</span><strong>100M وحدة</strong></article>
+        <article><span>حالة الشبكة</span><strong>نسخة MVP</strong></article>
+      </section>
+
+      <section id="launch" class="launch">
+        <div class="section-heading">
+          <span>PLAN / 30 DAYS</span>
+          <h2>خطة إطلاق MVP خلال 30 يومًا</h2>
+        </div>
+        <div class="timeline">
+          <article><b>01</b><h3>الأسبوع الأول</h3><p>تثبيت أدوات البناء، اختبارات الوحدة، شبكة محلية، ومراجعة التصميم الاقتصادي.</p></article>
+          <article><b>02</b><h3>الأسبوع الثاني</h3><p>محفظة PWA، واجهة API، مزامنة العقدة، وإضافة واجهة الاختبار العام.</p></article>
+          <article><b>03</b><h3>الأسبوع الثالث</h3><p>اختبارات تجاوز، تدقيق أمني مستقل، مركز تتبع الحالة، وتوثيق التشغيل.</p></article>
+          <article><b>04</b><h3>الأسبوع الرابع</h3><p>شبكة اختبار مغلقة، حوافز bug bounty، وتقرير جاهزية للإطلاق العام.</p></article>
+        </div>
+      </section>
+
+      <section id="security" class="security">
+        <div>
+          <span>SECURITY FIRST</span>
+          <h2>لا إعلان قبل إثبات الجاهزية</h2>
+        </div>
+        <ul>
+          <li>تدقيق عقدة ومحفظة وتوقيع ومعاملات.</li>
+          <li>مفاتيح المختبر منفصلة عن مفاتيح الفريق والإنتاج.</li>
+          <li>اختبارات تحمل الشبكة والـ slashing والاسترداد.</li>
+          <li>نشر تدريجي ووقف فوري عند اكتشاف خطر.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>NOVA EXPERIMENTAL NETWORK</span>
+      <small>ليس عرضًا عامًا للأوراق المالية أو ضمانًا لعائد استثمار.</small>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
