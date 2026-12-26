@@ -55,3 +55,4 @@ docker run --rm nova-node:0.1.2 --help
 - [Execution status](EXECUTION_STATUS.md)
 - [Binance listing application template](LISTING_APPLICATION_TEMPLATE.md)
 - [Wyoming LLC formation checklist](WYOMING_LLC_FORMATION.md)
+- [Saudi LLC formation preparation](SAUDI_LLC_FORMATION.md)
