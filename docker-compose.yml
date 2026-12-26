@@ -1,0 +1,7 @@
+services:
+  nova-a:
+    build: .
+    command: ["--data-dir", "/data", "init"]
+  nova-b:
+    build: .
+    command: ["--data-dir", "/data", "init"]

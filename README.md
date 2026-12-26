@@ -42,6 +42,13 @@ cargo run -- --data-dir /tmp/nova-node-b sync http://127.0.0.1:3030
 cargo run -- --data-dir /tmp/nova-node-b status
 ```
 
+## Docker
+
+```bash
+docker build -t nova-node:0.1.2 .
+docker run --rm nova-node:0.1.2 --help
+```
+
 ## Launch documentation
 
 - [30-day launch plan](LAUNCH_PLAN.md)
