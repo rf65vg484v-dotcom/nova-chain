@@ -89,7 +89,8 @@ struct Chain {
 
 impl Chain {
     fn new() -> Self {
-        let genesis = block_hash(&0u64.to_be_bytes(), "", "", 0, &[]);
+        let previous_hash = "0".repeat(64);
+        let genesis = block_hash(&0u64.to_be_bytes(), &previous_hash, "genesis", 0, &[]);
         let mut chain = Self {
             balances: HashMap::new(),
             stakes: HashMap::new(),
@@ -148,15 +149,64 @@ impl Chain {
     }
 
     fn validate(&self) -> Result<(), String> {
-        if self.blocks.is_empty() || self.blocks[0].index != 0 {
+        if self.blocks.is_empty() {
             return Err("missing genesis block".into());
         }
-        for pair in self.blocks.windows(2) {
-            if pair[1].index != pair[0].index + 1 {
+        let genesis = &self.blocks[0];
+        let expected_genesis_hash =
+            block_hash(&0u64.to_be_bytes(), &"0".repeat(64), "genesis", 0, &[]);
+        if genesis.index != 0
+            || genesis.previous_hash != "0".repeat(64)
+            || genesis.validator != "genesis"
+            || genesis.timestamp != 0
+            || !genesis.transactions.is_empty()
+            || genesis.hash != expected_genesis_hash
+        {
+            return Err("invalid genesis block".into());
+        }
+
+        for (height, block) in self.blocks.iter().enumerate().skip(1) {
+            let previous = &self.blocks[height - 1];
+            if block.index != height as u64 {
                 return Err("invalid block height".into());
             }
-            if pair[1].previous_hash != pair[0].hash {
+            if block.previous_hash != previous.hash {
                 return Err("broken block link".into());
+            }
+            let expected_hash = block_hash(
+                &block.index.to_be_bytes(),
+                &block.previous_hash,
+                &block.validator,
+                block.timestamp,
+                &block.transactions,
+            );
+            if block.hash != expected_hash {
+                return Err("invalid block hash".into());
+            }
+            if decode_hex(&block.validator)
+                .and_then(|bytes| {
+                    let public_key: [u8; 32] =
+                        bytes.try_into().map_err(|_| "invalid validator address")?;
+                    VerifyingKey::from_bytes(&public_key)
+                        .map_err(|_| "invalid validator public key")?;
+                    Ok(())
+                })
+                .is_err()
+            {
+                return Err("invalid validator address".into());
+            }
+            if block.transactions.len() != 1 {
+                return Err("invalid block transaction count".into());
+            }
+            let reward = &block.transactions[0];
+            if reward.kind != TxKind::Reward
+                || reward.sender != "system"
+                || reward.recipient != block.validator
+                || reward.amount != BLOCK_REWARD
+                || reward.nonce != 0
+                || !reward.signature.is_empty()
+            {
+                return Err("invalid block reward".into());
             }
         }
         Ok(())
@@ -435,6 +485,37 @@ async fn main() {
 mod tests {
     use super::*;
 
+    fn append_test_reward(chain: &mut Chain, amount: u128) {
+        let signing_key = SigningKey::from_bytes(&[7; 32]);
+        let validator = address(&signing_key.verifying_key());
+        let index = chain.blocks.len() as u64;
+        let previous_hash = chain.tip_hash().to_string();
+        let reward = Transaction {
+            sender: "system".into(),
+            recipient: validator.clone(),
+            amount,
+            nonce: 0,
+            kind: TxKind::Reward,
+            signature: String::new(),
+        };
+        let transactions = vec![reward];
+        let hash = block_hash(
+            &index.to_be_bytes(),
+            &previous_hash,
+            &validator,
+            1,
+            &transactions,
+        );
+        chain.blocks.push(Block {
+            index,
+            previous_hash,
+            validator,
+            timestamp: 1,
+            transactions,
+            hash,
+        });
+    }
+
     #[test]
     fn genesis_is_valid() {
         let chain = Chain::new();
@@ -517,5 +598,27 @@ mod tests {
             hash: "next".into(),
         });
         assert_eq!(chain.validate(), Err("invalid block height".into()));
+    }
+
+    #[test]
+    fn rejects_tampered_block_hash() {
+        let mut chain = Chain::new();
+        append_test_reward(&mut chain, BLOCK_REWARD);
+        chain.blocks[1].timestamp += 1;
+        assert_eq!(chain.validate(), Err("invalid block hash".into()));
+    }
+
+    #[test]
+    fn rejects_invalid_reward_even_when_hash_matches() {
+        let mut chain = Chain::new();
+        append_test_reward(&mut chain, BLOCK_REWARD + 1);
+        assert_eq!(chain.validate(), Err("invalid block reward".into()));
+    }
+
+    #[test]
+    fn rejects_altered_genesis() {
+        let mut chain = Chain::new();
+        chain.blocks[0].validator = "attacker".into();
+        assert_eq!(chain.validate(), Err("invalid genesis block".into()));
     }
 }

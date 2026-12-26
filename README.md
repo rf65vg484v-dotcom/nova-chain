@@ -45,9 +45,17 @@ cargo run -- --data-dir /tmp/nova-node-b status
 ## Docker
 
 ```bash
-docker build -t nova-node:0.1.2 .
-docker run --rm nova-node:0.1.2 --help
+docker build -t nova-node:0.1.3 .
+docker run --rm nova-node:0.1.3 --help
 ```
+
+## Prototype limitations
+
+The HTTP node and sync command are local test tools, not production networking or
+consensus. Sync checks block links, hashes, and the prototype reward shape, but it does
+not replay and independently verify the complete ledger state or establish consensus
+among validators. Do not use this prototype to custody funds or represent it as a
+production network.
 
 ## Launch documentation
 

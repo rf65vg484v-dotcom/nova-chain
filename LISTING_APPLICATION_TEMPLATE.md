@@ -10,7 +10,7 @@
 - Proposed asset: NOVA
 - Project type: Experimental Proof-of-Stake blockchain MVP
 - Repository: https://github.com/rf65vg484v-dotcom/nova-chain
-- Public release: https://github.com/rf65vg484v-dotcom/nova-chain/releases/tag/v0.1.2
+- Public release: https://github.com/rf65vg484v-dotcom/nova-chain/releases/tag/v0.1.3
 - Website: `[authorized production domain]`
 - Proposed applicant: Individual founder. Binance eligibility for individual applicants has not been verified.
 - Technical whitepaper: `[approved public URL]`
