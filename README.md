@@ -59,6 +59,7 @@ production network.
 
 ## Launch documentation
 
+- [Production launch gate](PRODUCTION_LAUNCH.md)
 - [30-day launch plan](LAUNCH_PLAN.md)
 - [Execution status](EXECUTION_STATUS.md)
 - [Binance listing application template](LISTING_APPLICATION_TEMPLATE.md)
